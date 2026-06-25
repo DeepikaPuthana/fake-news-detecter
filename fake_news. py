@@ -1,0 +1,45 @@
+# 📰 Fake News Detection Project
+
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import PassiveAggressiveClassifier
+from sklearn.metrics import accuracy_score
+
+# Sample dataset
+news = [
+    "Government announces new education policy",
+    "Aliens landed in India yesterday",
+    "Stock market reaches new high",
+    "Shocking cure for cancer found at home",
+    "Scientists discover water on Mars",
+    "Celebrity secretly owns 10 countries"
+]
+
+labels = [
+    "real",
+    "fake",
+    "real",
+    "fake",
+    "real",
+    "fake"
+]
+
+# Convert text to numbers
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(news)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, labels, test_size=0.3, random_state=42
+)
+
+# Model
+model = PassiveAggressiveClassifier(max_iter=1000)
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+# Accuracy
+print("📰 Fake News Detection Project")
+print("Accuracy:", accuracy_score(y_test, y_pred))
